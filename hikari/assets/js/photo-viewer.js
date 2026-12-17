@@ -234,7 +234,6 @@
 
   /* ⑥ Gallery BGM。写真を開いても同じプレイヤーを使う */
   let soundEnabled = true;
-  let audioContext, volume;
   const bgm = new Audio('assets/audio/gallery.mp3');
   bgm.loop = true;
   bgm.volume = 0.55;
@@ -262,67 +261,11 @@
         console.warn('Gallery BGM', error);
       });
     }
-    // エンディングの一音用
-    try {
-      const Engine = window.AudioContext || window.webkitAudioContext;
-      if (!audioContext && Engine) {
-        audioContext = new Engine();
-        volume = audioContext.createGain();
-        volume.connect(audioContext.destination);
-      }
-      if (audioContext?.state === 'suspended') audioContext.resume().catch(() => {});
-    } catch { audioContext = null; }
   }
   function stopAudio() {
     ++playId;
     bgm.pause();
-    if (volume) volume.gain.setTargetAtTime(0, audioContext.currentTime, 0.1);
   }
-  /* ==============================
-     ⑦ ピアノ風の音を1音鳴らす
-
-     frequency → 音の高さ
-     time      → 鳴り始める時間
-     gainValue → 音量
-     duration  → 音の長さ
-  ============================== */
-
-  function note(
-    frequency,
-    time,
-    gainValue,
-    duration
-  ) {
-    const oscillator = audioContext.createOscillator();
-    const envelope = audioContext.createGain();
-
-    oscillator.frequency.value = frequency;
-
-    envelope.gain.setValueAtTime(0, time);
-
-    envelope.gain.linearRampToValueAtTime(
-      gainValue,
-      time + 0.025
-    );
-
-    envelope.gain.exponentialRampToValueAtTime(
-      0.0001,
-      time + duration
-    );
-
-    oscillator.connect(envelope);
-    envelope.connect(volume);
-
-    oscillator.start(time);
-    oscillator.stop(time + duration);
-
-    /* 鳴り終わった音の接続を片付ける */
-    oscillator.onended = () => {
-      oscillator.disconnect();
-      envelope.disconnect();
-    };
-  }
-
   /* ==============================
      ⑩ 写真の切り替え時のシャッター音
 
@@ -818,21 +761,6 @@ async function render() {
       stopAudio();
 
 
-      /* エンディングの最後の一音 */
-      if (soundEnabled && audioContext) {
-        volume.gain.setTargetAtTime(
-          1,
-          audioContext.currentTime,
-          0.15
-        );
-
-        note(
-          523.25,
-          audioContext.currentTime + 0.05,
-          0.024,
-          2
-        );
-      }
 
       return;
     }
