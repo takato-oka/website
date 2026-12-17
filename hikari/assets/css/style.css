@@ -1107,9 +1107,9 @@ body .opening {
   pointer-events: none;
 }
 
-/* 読み込み中はロゴと文章の出現を待つ */
-body:has(#site-loading:not(.is-finished)) .main-logo img,
-body:has(#site-loading:not(.is-finished)) .opening-copy {
+/* ロード画面が完全に消えるまでロゴと文章の出現を待つ */
+body:has(#site-loading) .main-logo img,
+body:has(#site-loading) .opening-copy {
   animation-play-state: paused;
 }
 
@@ -1262,9 +1262,9 @@ body:has(#site-loading:not(.is-finished)) .opening-copy {
     animation: hikariMobileLogoSoft 2.8s cubic-bezier(.16, 1, .3, 1) both;
   }
 
-  body:has(#site-loading:not(.is-finished)) .mobile-logo-art,
-  body:has(#site-loading:not(.is-finished)) .mobile-logo-art::before,
-  body:has(#site-loading:not(.is-finished)) .mobile-logo-art::after {
+  body:has(#site-loading) .mobile-logo-art,
+  body:has(#site-loading) .mobile-logo-art::before,
+  body:has(#site-loading) .mobile-logo-art::after {
     animation-play-state: paused;
   }
 
