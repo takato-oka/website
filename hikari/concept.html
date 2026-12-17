@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>CONCEPT | 光</title>
+
+  <!-- 共通・トップページのCSS -->
+  <link
+    rel="stylesheet"
+    href="assets/css/common.css"
+  >
+
+  <link
+    rel="stylesheet"
+    href="assets/css/style.css"
+  >
+
+  <!-- コンセプトページのCSS -->
+  <link
+    rel="stylesheet"
+    href="assets/css/concept.css"
+  >
+
+  <!-- メニューと星空 -->
+  <script
+    src="assets/js/common.js"
+    defer
+  ></script>
+
+  <script
+    src="assets/js/script.js"
+    defer
+  ></script>
+</head>
+
+<body class="concept-page">
+
+  <!-- 星空 -->
+  <div
+    id="starField"
+    aria-hidden="true"
+  ></div>
+
+  <!-- ハンバーガーメニュー -->
+  <button
+    class="global-menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="メニューを開く"
+    aria-controls="globalMenu"
+    aria-expanded="false"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <!-- メニュー -->
+  <nav
+    class="global-menu"
+    id="globalMenu"
+    aria-hidden="true"
+  >
+    <ul>
+      <li>
+        <a href="index.html">TOP</a>
+      </li>
+
+      <li>
+        <a href="index.html#gallery">GALLERY</a>
+      </li>
+
+      <li>
+        <a
+          href="concept.html"
+          aria-current="page"
+        >
+          CONCEPT
+        </a>
+      </li>
+
+      <li>
+        <a href="profile.html">PROFILE</a>
+      </li>
+    </ul>
+  </nav>
+
+  <main class="concept-main">
+
+    <!-- タイトル -->
+    <header class="concept-heading">
+
+      <p class="concept-label">
+        CONCEPT
+      </p>
+
+      <h1>光の記憶</h1>
+
+      <p class="concept-subtitle">
+        ひとつの記憶、ふたつの表現。
+      </p>
+
+    </header>
+
+    <!-- 短くしたコンセプト文章 -->
+    <section
+      class="concept-introduction"
+      aria-label="作品について"
+    >
+      <p>
+        何気ない風景に、光が表情を与える。<br>
+        その瞬間の空気や温度を、写真に残しました。
+      </p>
+    </section>
+
+    <!-- 文章の下のスクロール案内 -->
+    <a
+      class="concept-scroll"
+      href="#concept-formats"
+    >
+      <span>Scroll</span>
+
+      <span
+        class="concept-scroll-line"
+        aria-hidden="true"
+      ></span>
+    </a>
+
+    <!-- 写真集とWebの説明 -->
+    <section
+      class="concept-formats"
+      id="concept-formats"
+      aria-label="ふたつの表現"
+    >
+
+      <!-- 写真集 -->
+      <div class="concept-format">
+
+        <p class="concept-format-label">
+          BOOK
+        </p>
+
+        <h2>静かに感じる光の記憶</h2>
+
+        <p>
+          本ならではのページを<br>
+          めくるたびに出会う質感や匂い。<br>
+          紙の質感とともに、<br>
+          自分のペースで光をたどる時間。
+        </p>
+
+      </div>
+
+      <!-- Web -->
+      <div class="concept-format">
+
+        <p class="concept-format-label">
+          WEB
+        </p>
+
+        <h2>画面に広がる光の記憶</h2>
+
+        <p>
+          動きや演出を通して、<br>
+          写真の中の世界を体感する。<br>
+          光と音に導かれながら、<br>
+          光の記憶の中で旅をする。
+        </p>
+
+      </div>
+
+    </section>
+
+    <!-- 締めの文章 -->
+    <div class="concept-closing">
+
+      <p>
+        写真集とWebに収めたのは、同じ写真。<br>
+        ふたつの異なる表現から、<br>
+        日常にある光を感じてもらえたらと思います。
+      </p>
+
+      <!-- ギャラリーへのリンク -->
+      <a
+        class="concept-gallery-link"
+        href="index.html#gallery"
+      >
+        <span>View Gallery</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+
+    </div>
+
+    <!-- フッター -->
+    <footer class="concept-footer">
+      TAKATO OKA · 2023—2027
+    </footer>
+
+  </main>
+
+</body>
+</html>

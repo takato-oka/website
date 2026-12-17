@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>卒業制作 光 Oka Takato</title>
+
+  <link rel="stylesheet" href="assets/css/common.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/photo-viewer.css">
+
+  <script src="assets/js/common.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+  <script src="assets/js/photo-viewer.js" defer></script>
+</head>
+
+<body>
+  <!-- ローディング -->
+<div id="site-loading" role="status">
+  <div class="loading-light" aria-hidden="true"></div>
+  <p>光をあつめて</p>
+  <div class="loading-track" aria-hidden="true">
+    <span></span>
+  </div>
+</div>
+
+  <!-- ハンバーガーメニュー -->
+  <button
+    class="global-menu-button"
+    id="menuButton"
+    type="button"
+    aria-label="メニューを開く"
+    aria-controls="globalMenu"
+    aria-expanded="false"
+  >
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav
+    class="global-menu"
+    id="globalMenu"
+    aria-hidden="true"
+  >
+    <ul>
+      <li><a href="index.html">TOP</a></li>
+      <li><a href="index.html#gallery">GALLERY</a></li>
+      <li><a href="concept.html">CONCEPT</a></li>
+      <li><a href="profile.html">PROFILE</a></li>
+    </ul>
+  </nav>
+
+  <!-- トップ画面 -->
+  <section class="opening" id="top">
+
+    <div id="starField" aria-hidden="true"></div>
+
+    <h1 class="main-logo">
+      <span class="center-light" aria-hidden="true">
+        <span class="light-line"></span>
+        <span class="light-core"></span>
+      </span>
+
+      <img src="assets/svg/logo.svg" alt="光">
+    </h1>
+
+    <p class="opening-copy">
+      光は、<br>
+      ただ明るい<br>
+      だけじゃない。<br><br>
+      見えなかった<br>
+      景色をそっと<br>
+      浮かび上がらせる。
+    </p>
+
+    <a class="enter-link" href="#gallery">
+      Click to begin
+    </a>
+
+  </section>
+
+  <!-- ギャラリー -->
+  <section
+    class="photo-gallery"
+    id="gallery"
+    hidden
+  >
+
+    <header class="photo-gallery-heading">
+      <p>GRADUATION WORK 2023—2027</p>
+      <h2>Gallery</h2>
+    </header>
+
+<p class="gallery-title-ja">光の記憶</p>
+
+    <div class="photo-marquee">
+      <div class="photo-track" id="photo-track">
+        <div class="photo-group" id="photo-group">
+
+          <!-- 01 -->
+          <a
+            class="gallery-card"
+            href="photo1.html"
+            data-title="まだ光の場所を知らなかった。"
+            data-caption="Light through trees"
+          >
+            <img
+              src="assets/img/photo1.png"
+              alt="建物と木々の間から差し込む光"
+            >
+
+            <div class="gallery-card-info">
+              <span>01</span>
+              <p>Light through trees</p>
+            </div>
+          </a>
+
+          <!-- 02 -->
+          <a
+            class="gallery-card"
+            href="photo2.html"
+            data-title="どこへ続くのかも分からないまま、ただ歩き続けた。"
+            data-caption="Path of Light"
+          >
+            <img
+              src="assets/img/photo2.jpg"
+              alt="夕暮れの街と光"
+            >
+
+            <div class="gallery-card-info">
+              <span>02</span>
+              <p>Path of Light</p>
+            </div>
+          </a>
+
+          <!-- 03 -->
+          <a
+            class="gallery-card"
+            href="photo3.html"
+            data-title="見上げた先に、小さな光があった。"
+            data-caption="Night sky"
+          >
+            <img
+              src="assets/img/photo3.jpg"
+              alt="森の上に広がる星空"
+            >
+
+            <div class="gallery-card-info">
+              <span>03</span>
+              <p>Night sky</p>
+            </div>
+          </a>
+
+          <!-- 04 -->
+          <a
+            class="gallery-card"
+            href="photo4.html"
+            data-title="止まっていた時間が、少しずつ動き始めた。"
+            data-caption="Light at Dusk"
+          >
+            <img
+              src="assets/img/photo4.jpg"
+              alt="木漏れ日が差し込む階段"
+            >
+
+            <div class="gallery-card-info">
+              <span>04</span>
+              <p>Light at Dusk</p>
+            </div>
+          </a>
+
+          <!-- 05 -->
+          <a
+            class="gallery-card"
+            href="photo5.html"
+            data-title="立ち止まりながらも少しずつ、光の方へ。"
+            data-caption="Shimmering Sea"
+          >
+            <img
+              src="assets/img/photo5.jpg"
+              alt="木漏れ日に包まれた道"
+            >
+
+            <div class="gallery-card-info">
+              <span>05</span>
+              <p>Shimmering Sea</p>
+            </div>
+          </a>
+
+          <!-- 06 -->
+          <a
+            class="gallery-card"
+            href="photo6.html"
+            data-title="気づけば、光はすぐそばにあった。"
+            data-caption="Sunlit Steps"
+          >
+            <img
+              src="assets/img/photo6.png"
+              alt="木漏れ日に包まれた道"
+            >
+
+            <div class="gallery-card-info">
+              <span>06</span>
+              <p>Sunlit Steps</p>
+            </div>
+          </a>
+
+          <!-- 07 -->
+          <a
+            class="gallery-card"
+            href="photo7.html"
+            data-title="何気ない瞬間さえ、光に包まれていた。"
+            data-caption="Floating Glow"
+          >
+            <img
+              src="assets/img/photo7.png"
+              alt="木漏れ日に包まれた道"
+            >
+
+            <div class="gallery-card-info">
+              <span>07</span>
+              <p>Floating Glow</p>
+            </div>
+          </a>
+
+          <!-- 08 -->
+          <a
+            class="gallery-card"
+            href="photo8.html"
+            data-title="光は、いつも日常の中に。"
+            data-caption="Veiled Light"
+          >
+            <img
+              src="assets/img/photo8.png"
+              alt="木漏れ日に包まれた道"
+            >
+
+            <div class="gallery-card-info">
+              <span>08</span>
+              <p>Veiled Light</p>
+            </div>
+          </a>
+
+          <!-- 09 -->
+          <a
+            class="gallery-card"
+            href="photo9.html"
+            data-title="この先にも、光は続いていく。"
+            data-caption="Into the Light"
+          >
+            <img
+              src="assets/img/photo9.JPG"
+              alt="木漏れ日に包まれた道"
+            >
+
+            <div class="gallery-card-info">
+              <span>09</span>
+              <p>Into the Light</p>
+            </div>
+          </a>
+
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ギャラリーへ移るときの光 -->
+  <div
+    class="light-transition"
+    id="lightTransition"
+    aria-hidden="true"
+  ></div>
+
+</body>
+</html>

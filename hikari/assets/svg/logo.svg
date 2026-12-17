@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generator: Adobe Illustrator 27.9.0, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+<svg version="1.1" id="レイヤー_1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" x="0px"
+	 y="0px" viewBox="0 0 595.28 841.89" style="enable-background:new 0 0 595.28 841.89;" xml:space="preserve">
+<style type="text/css">
+	.st0{filter:url(#Adobe_OpacityMaskFilter);}
+	.st1{fill:url(#SVGID_00000148631061263396622920000016668254791684371114_);}
+	.st2{mask:url(#SVGID_1_);}
+	.st3{fill:#F8FAFB;}
+</style>
+<defs>
+	<filter id="Adobe_OpacityMaskFilter" filterUnits="userSpaceOnUse" x="251.99" y="373.48" width="90.5" height="94.03">
+		
+			<feColorMatrix  type="matrix" values="-1 0 0 0 1  0 -1 0 0 1  0 0 -1 0 1  0 0 0 1 0" color-interpolation-filters="sRGB" result="source"/>
+		<feFlood  style="flood-color:white;flood-opacity:1" result="back"/>
+		<feBlend  in="source" in2="back" mode="normal"/>
+	</filter>
+</defs>
+<mask maskUnits="userSpaceOnUse" x="251.99" y="373.48" width="90.5" height="94.03" id="SVGID_1_">
+	<g class="st0">
+		
+			<radialGradient id="SVGID_00000039849779191227101970000003843526477374834319_" cx="295.7813" cy="412.2206" r="34.697" gradientUnits="userSpaceOnUse">
+			<stop  offset="0" style="stop-color:#FFFFFF"/>
+			<stop  offset="1" style="stop-color:#FFFFFF;stop-opacity:0"/>
+		</radialGradient>
+		<circle style="fill:url(#SVGID_00000039849779191227101970000003843526477374834319_);" cx="295.78" cy="412.22" r="34.7"/>
+	</g>
+</mask>
+<g class="st2">
+	<path class="st3" d="M328.3,462.3c1.62,0.01,3.89-0.01,6.61-0.12c5.68-0.24,6.46-0.62,6.93-1.16c2.18-2.48-1.66-8.92-2.04-9.54
+		c-0.12,2.11-0.61,3.75-1.17,4.98c-0.07,0.15-0.7,1.46-1.57,2.49C334.28,462.21,329.29,462.3,328.3,462.3z"/>
+	<path class="st3" d="M310.27,459.91c0,0-2.59-1.42-4.44-3.46c-3.71-4.1-2.34-18.01-0.57-35.73c-1.92-0.01-3.84-0.02-5.76-0.02
+		l0.24,32.65c-0.01,1.9,0.31,3.32,0.74,4.38c0.43,1.05,1.04,1.8,1.38,2.18c1.92,2.14,5.24,2.01,10.74,2.07
+		c2.08,0.02,5.36,0.09,9.5,0.28C320.14,462.12,313.76,462.05,310.27,459.91z"/>
+	<polygon class="st3" points="286.2,412.66 256.63,409.99 256.63,415.33 	"/>
+	<polygon class="st3" points="304.64,412.66 334.21,413.09 334.21,412.22 	"/>
+	<path class="st3" d="M251.99,467.52c5.45-2.28,15.54-7.35,24.55-17.79c9.81-11.37,13.23-23.19,14.51-29.03
+		c-1.92,0.01-3.84,0.02-5.76,0.02c0.06,0.69,0.09,1.69-0.02,2.89c0,0-0.19,1.97-0.91,3.98c-5.61,15.82-20.23,29.84-20.23,29.84
+		C261.35,460.1,257.3,463.7,251.99,467.52z"/>
+	<polygon class="st3" points="295.78,403.05 299.51,373.48 292.06,373.48 	"/>
+	<polygon class="st3" points="308.86,404.33 327.46,389.46 321.96,384.44 	"/>
+	<polygon class="st3" points="280.61,405.63 272.81,391.34 268.39,394.87 	"/>
+</g>
+</svg>

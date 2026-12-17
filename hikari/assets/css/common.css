@@ -1,0 +1,225 @@
+/* ==============================
+   全ページ共通
+============================== */
+
+:root {
+  --menu-color: #ffffff;
+}
+
+/* ==============================
+   ハンバーガーメニューボタン
+============================== */
+
+.global-menu-button {
+  position: fixed;
+
+  top: clamp(25px, 4vw, 45px);
+  right: clamp(25px, 5vw, 65px);
+  z-index: 9999;
+
+  width: 58px;
+  height: 38px;
+  padding: 0;
+
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+}
+
+/* 3本の線 */
+.global-menu-button span {
+  position: absolute;
+  left: 0;
+
+  display: block;
+
+  width: 100%;
+  height: 1px;
+
+  background: var(--menu-color);
+
+  transition:
+    transform 0.35s ease,
+    opacity 0.35s ease,
+    width 0.35s ease;
+}
+
+.global-menu-button span:nth-child(1) {
+  top: 0;
+}
+
+.global-menu-button span:nth-child(2) {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.global-menu-button span:nth-child(3) {
+  bottom: 0;
+}
+
+/* マウスを乗せたとき */
+.global-menu-button:hover span:nth-child(2) {
+  width: 70%;
+}
+
+/* キーボード操作 */
+.global-menu-button:focus-visible {
+  outline: 1px solid var(--menu-color);
+  outline-offset: 10px;
+}
+
+/* ==============================
+   メニュー画面
+============================== */
+
+/* 開いている間はスクロール禁止 */
+body.menu-open {
+  overflow: hidden;
+}
+
+.global-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 9998;
+
+  display: grid;
+  place-items: center;
+
+  background: rgba(11, 13, 14, 0.96);
+
+  opacity: 0;
+  visibility: hidden;
+
+  transition:
+    opacity 0.5s ease,
+    visibility 0.5s ease;
+}
+
+.global-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ==============================
+   メニューの項目
+============================== */
+
+.global-menu ul {
+  margin: 0;
+  padding: 0;
+
+  list-style: none;
+  text-align: center;
+}
+
+.global-menu li {
+  margin: 45px 0;
+  opacity: 0;
+
+  transform: translateY(20px);
+
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+
+/* 順番に表示 */
+.global-menu.is-open li {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.global-menu.is-open li:nth-child(1) {
+  transition-delay: 0.15s;
+}
+
+.global-menu.is-open li:nth-child(2) {
+  transition-delay: 0.22s;
+}
+
+.global-menu.is-open li:nth-child(3) {
+  transition-delay: 0.29s;
+}
+
+.global-menu.is-open li:nth-child(4) {
+  transition-delay: 0.36s;
+}
+
+/* Concept・Profileと同じ明朝体 */
+.global-menu a {
+  position: relative;
+
+  color: rgba(239, 243, 245, 0.8);
+
+  font-family:
+    "Yu Mincho",
+    "Hiragino Mincho ProN",
+    serif;
+
+  font-size: clamp(30px, 4vw, 65px);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-decoration: none;
+
+  transition: color 0.3s ease;
+}
+
+.global-menu a:hover {
+  color: #ffffff;
+}
+
+/* ==============================
+   開いたときの×印
+============================== */
+
+.global-menu-button.is-open span:nth-child(1) {
+  top: 50%;
+
+  transform:
+    translateY(-50%)
+    rotate(45deg);
+}
+
+.global-menu-button.is-open span:nth-child(2) {
+  opacity: 0;
+  transform: translateX(15px);
+}
+
+.global-menu-button.is-open span:nth-child(3) {
+  bottom: 50%;
+
+  transform:
+    translateY(50%)
+    rotate(-45deg);
+}
+
+.global-menu-button.is-open span {
+  background: #ffffff;
+}
+
+/* ==============================
+   スマートフォン
+============================== */
+
+@media (max-width: 700px) {
+  .global-menu-button {
+    top: 25px;
+    right: 25px;
+
+    width: 43px;
+    height: 29px;
+  }
+}
+
+
+
+
+/* メニューの文字を小さく・細めに */
+.global-menu a {
+  font-size: clamp(25px, 3vw, 48px);
+  font-weight: 300;
+}
+
+
+

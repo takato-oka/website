@@ -1,0 +1,119 @@
+#hikari-viewer[hidden]{display:none!important}
+#hikari-viewer{position:fixed;inset:0;z-index:10000;isolation:isolate;background:#060b12;color:#fff;font-family:Arial,'Yu Gothic',sans-serif;overflow:hidden}
+#hikari-viewer *{box-sizing:border-box}
+#hikari-viewer button{font:inherit;color:inherit;cursor:pointer}
+#hikari-viewer .hv-background{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(35px) brightness(.70);pointer-events:none}
+#hikari-viewer .hv-image{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+#hikari-viewer:after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(#0006,transparent 25%,transparent 55%,#0009)}
+#hikari-viewer .hv-header{position:absolute;top:24px;left:5%;right:5%;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:20px;transition:opacity 1s}
+#hikari-viewer .hv-close{padding:12px 0;background:none;border:0;font-size:12px;letter-spacing:2px}
+#hikari-viewer .hv-count{font-size:11px;letter-spacing:3px}
+#hikari-viewer .hv-bottom{position:absolute;bottom:52px;left:6%;right:6%;z-index:3;display:flex;justify-content:space-between;align-items:end;gap:24px;transition:opacity 1s;text-shadow:0 2px 20px #0009}
+#hikari-viewer .hv-kicker{margin:0;font-size:10px;letter-spacing:2px;color:#d2deef}
+#hikari-viewer .hv-title{margin:15px 0;font:400 clamp(24px,3.6vw,38px)/1.4 Georgia,serif;letter-spacing:3px;overflow-wrap:anywhere}
+#hikari-viewer .hv-description{font:13px/2 serif;letter-spacing:2px;max-width:400px;min-height:26px;margin:0}
+#hikari-viewer .hv-description.waiting{visibility:hidden}
+#hikari-viewer .hv-text{min-width:0;max-width:75%}
+#hikari-viewer .hv-arrows{display:flex;gap:10px;flex-shrink:0}
+#hikari-viewer .hv-arrows button{width:44px;height:44px;border:1px solid #d7e5f366;border-radius:50%;background:#0b152644;backdrop-filter:blur(8px);font-size:18px}
+#hikari-viewer button:focus-visible{outline:2px solid #dcecff;outline-offset:5px}
+#hikari-viewer.quiet .hv-header,#hikari-viewer.quiet .hv-bottom{opacity:0;pointer-events:none}
+#hikari-viewer:has(:focus-visible) .hv-header,#hikari-viewer:has(:focus-visible) .hv-bottom{opacity:1;pointer-events:auto}
+#hikari-viewer .hv-grain{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:0}
+#hikari-viewer .hv-letter{display:inline-block;white-space:pre;animation:hv-letter .65s ease-out both;animation-delay:calc(var(--i)*45ms)}
+#hikari-viewer.portrait .hv-image{inset:25px auto 25px 50%;width:auto;height:calc(100% - 50px);max-width:100%;transform:translateX(-50%)}
+#hikari-viewer.portrait .hv-text{max-width:240px}
+#hikari-viewer .hv-status{position:absolute;top:50%;left:10%;right:10%;z-index:2;text-align:center;font-size:14px}
+@keyframes hv-letter{from{opacity:0;transform:translateY(5px);filter:blur(1.5px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media(max-width:600px){#hikari-viewer .hv-bottom{bottom:28px;left:5%;right:5%;gap:12px}#hikari-viewer .hv-title{font-size:23px;letter-spacing:1px}#hikari-viewer .hv-description{font-size:12px;letter-spacing:1px}#hikari-viewer .hv-arrows{gap:6px}#hikari-viewer.portrait .hv-image{inset:55px auto 55px 50%;height:calc(100% - 110px)}#hikari-viewer .hv-text{max-width:calc(100% - 100px)}}
+@media(prefers-reduced-motion:reduce){#hikari-viewer .hv-letter{animation:none}#hikari-viewer .hv-header,#hikari-viewer .hv-bottom{transition:none}}
+
+#hikari-viewer .hv-sound{padding:12px;border:0;background:none;font-size:11px;letter-spacing:1px}
+
+#hikari-viewer .hv-progress{position:absolute;left:6%;right:6%;bottom:20px;z-index:3;display:flex;align-items:center;gap:15px;transition:opacity 1s;font-size:10px;letter-spacing:2px;color:#d8e3ef}
+#hikari-viewer .hv-track{height:1px;background:#e1edff26;flex:1}
+#hikari-viewer .hv-track i{display:block;height:100%;width:0;background:var(--progress-color,#96baff);box-shadow:0 0 12px var(--progress-color,#96baff);transition:width 1.3s,background 1.3s}
+#hikari-viewer .hv-bottom{bottom:65px}
+#hikari-viewer.quiet .hv-progress{opacity:0}
+#hikari-viewer .hv-ending[hidden]{display:none}
+#hikari-viewer .hv-ending{position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;text-align:center;padding:24px;background:#050912ee;animation:hv-end-dim 2s both}
+#hikari-viewer .hv-ending p{font:400 clamp(21px,4vw,36px)/1.6 serif;letter-spacing:.14em;margin:0;animation:hv-end-text 1.4s .8s both}
+#hikari-viewer .hv-ending span{font:14px/1.8 serif;letter-spacing:.12em;color:#b8c8dd;animation:hv-end-text 1.4s 2s both}
+#hikari-viewer .hv-ending-back{margin-top:24px;padding:12px;background:none;border:0;animation:hv-end-text 1s 2.5s both}
+#hikari-viewer.ending-visible .hv-header,#hikari-viewer.ending-visible .hv-bottom,#hikari-viewer.ending-visible .hv-progress{visibility:hidden}
+@keyframes hv-end-dim{from{opacity:0}to{opacity:1}}
+@keyframes hv-end-text{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#hikari-viewer .hv-track i{transition:none}#hikari-viewer .hv-ending,#hikari-viewer .hv-ending>*{animation:none}}
+
+/* 日本語タイトルを広めに表示 */
+#hikari-viewer .hv-title{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(19px,2.3vw,32px);letter-spacing:.08em;white-space:normal;overflow-wrap:normal;word-break:normal;text-wrap:pretty}
+#hikari-viewer .hv-text{max-width:calc(100% - 125px)}
+#hikari-viewer.portrait .hv-text{max-width:calc(100% - 125px)}
+#hikari-viewer .hv-description{font-family:Georgia,serif;letter-spacing:.1em}
+
+
+
+
+#hikari-viewer .hv-sound {
+  position: fixed;
+  top: 25px;
+  right: 160px;
+}
+
+
+
+/* PCでは改行しない */
+#hikari-viewer .hv-mobile-break {
+  display: none;
+}
+
+/* スマホ用の写真タイトル */
+@media (max-width: 600px) {
+
+  #hikari-viewer .hv-mobile-break {
+    display: block;
+  }
+
+  #hikari-viewer .hv-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+  }
+
+  #hikari-viewer .hv-text,
+  #hikari-viewer.portrait .hv-text {
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+  }
+
+  #hikari-viewer .hv-title {
+    font-size: min(4.8vw, 21px);
+    letter-spacing: 0.08em;
+    line-height: 1.9;
+    white-space: nowrap;
+    margin: 12px 0;
+  }
+
+#hikari-viewer .hv-description {
+  margin: 0;
+  text-align: left;
+}
+
+  #hikari-viewer .hv-arrows {
+    justify-content: center;
+    gap: 20px;
+  }
+
+}
+
+
+
+
+/* エンディングの文字を1行に固定 */
+#hikari-viewer .hv-ending p {
+  font-size: clamp(14px, 5.5vw, 36px);
+  white-space: nowrap;
+  letter-spacing: 0.14em;
+  text-align: center;
+}

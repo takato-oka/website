@@ -1,0 +1,290 @@
+/* ==============================
+   背景
+============================== */
+
+body:has(.profile) {
+  background: radial-gradient(
+    ellipse at 50% 25%,
+    #18202b 0%,
+    #0d121a 45%,
+    #070a10 100%
+  );
+}
+
+/* ==============================
+   プロフィール全体
+============================== */
+
+.profile {
+  position: relative;
+
+  min-height: 100vh;
+  min-height: 100svh;
+
+  display: grid;
+  place-items: center;
+
+  padding: 100px 30px;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  font-family:
+    "Yu Mincho",
+    "Hiragino Mincho ProN",
+    serif;
+
+  -webkit-font-smoothing: antialiased;
+}
+
+.profile-inner {
+  width: 100%;
+  max-width: 1000px;
+  text-align: center;
+}
+
+/* ==============================
+   見出し
+============================== */
+
+.profile-title {
+  margin: 0 0 45px;
+
+  color: #9eacbf;
+
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.4em;
+  text-indent: 0.4em;
+}
+
+/* ==============================
+   本文
+============================== */
+
+.profile-description {
+  margin: 20px 0 0;
+
+  font-family: inherit;
+  font-size: clamp(13px, 1.5vw, 15px);
+  font-weight: 400;
+  line-height: 2.7;
+  letter-spacing: 0.1em;
+}
+
+/* ==============================
+   学校名・氏名
+============================== */
+
+.profile-info {
+  margin-top: 35px;
+
+  color: #bec7d3;
+
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 2.7;
+  letter-spacing: 0.1em;
+}
+
+.profile-info p {
+  margin: 0;
+}
+
+/* ==============================
+   戻るボタン
+============================== */
+
+.profile .photo-return {
+  position: absolute;
+  right: 21px;
+  bottom: 18px;
+  z-index: 2;
+
+  width: 216px;
+  height: 90px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.82);
+
+  font-family:
+    Didot,
+    "Times New Roman",
+    serif;
+
+  font-size: 15px;
+  letter-spacing: 0.42em;
+  text-decoration: none;
+
+  transition:
+    background 0.35s ease,
+    color 0.35s ease;
+}
+
+.profile .photo-return:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: white;
+}
+
+/* 矢印 */
+.profile .photo-return-arrow {
+  position: relative;
+
+  width: 42px;
+  height: 1px;
+
+  background: currentColor;
+  transform: translateX(5px);
+
+  transition: transform 0.35s ease;
+}
+
+.profile .photo-return-arrow::after {
+  content: "";
+
+  position: absolute;
+  top: 50%;
+  right: -1px;
+
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 10px solid currentColor;
+
+  transform: translateY(-50%);
+}
+
+.profile .photo-return:hover .photo-return-arrow {
+  transform: translateX(12px);
+}
+
+/* ==============================
+   スマートフォン
+============================== */
+
+@media (max-width: 700px) {
+  /* 長い文章を下まで読めるようにする */
+  html:has(.profile),
+  body:has(.profile) {
+    height: auto;
+    min-height: 100%;
+    overflow: auto;
+  }
+
+  .profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding: 90px 24px 30px;
+  }
+
+  .profile-description {
+    font-size: 13px;
+    line-height: 2.4;
+    letter-spacing: 0.04em;
+  }
+
+  /* PC用の改行を解除 */
+  .profile-description br {
+    display: none;
+  }
+
+  .profile-info {
+    font-size: 12px;
+    line-height: 2.7;
+    letter-spacing: 0.04em;
+  }
+
+  .profile-info p:first-child {
+    white-space: normal;
+  }
+
+  .profile .photo-return {
+    position: static;
+
+    margin-top: 55px;
+    margin-left: auto;
+
+    width: 185px;
+    height: 78px;
+
+    gap: 17px;
+    font-size: 12px;
+  }
+}
+
+
+
+
+/* Conceptと同じギャラリーへのリンク */
+.profile-gallery-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 35px;
+
+  margin-top: 45px;
+  padding: 15px 2px;
+
+  border-bottom: 1px solid rgba(217, 231, 250, 0.35);
+
+  color: #edf2f8;
+
+  font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  text-decoration: none;
+
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.profile-gallery-link:hover {
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+.profile-gallery-link:focus-visible {
+  outline: 1px solid #dcecff;
+  outline-offset: 6px;
+}
+
+
+
+
+/* ==============================
+   Profileの文章をふわっと表示
+============================== */
+
+.profile-description {
+  animation: profileFadeIn 1.2s ease both;
+}
+
+@keyframes profileFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 動きを減らす設定 */
+@media (prefers-reduced-motion: reduce) {
+  .profile-description {
+    animation: none;
+  }
+}
+
+
+
