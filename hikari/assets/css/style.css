@@ -1208,3 +1208,98 @@ body:has(#site-loading:not(.is-finished)) .opening-copy {
 
 
 
+
+
+/* ==============================
+   スマートフォンのロゴ描画対策
+   SVGのマスクと動的filterが重なるとiOSで色付きの線が出る場合がある。
+   モバイルでは元の形状と発光を描画済みの透過PNGで再現し、
+   拡大縮小とクロスフェードだけで出現を表現する。
+============================== */
+.mobile-logo-art {
+  display: none;
+}
+
+@media (max-width: 700px) {
+  .main-logo > img {
+    display: none;
+  }
+
+  .main-logo .mobile-logo-art {
+    display: block;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    aspect-ratio: 595.28 / 841.89;
+    margin-top: 2.8%;
+    margin-left: 0.14%;
+    transform-origin: center;
+    animation: hikariMobileLogoReveal 2.8s cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  .mobile-logo-art::before,
+  .mobile-logo-art::after {
+    content: "";
+    position: absolute;
+    /* 元のSVGの余白を保ったまま、PNGは中央付近だけに切り詰める */
+    left: 26.833333%;
+    top: 34.406913%;
+    width: 44.888889%;
+    height: 32.089552%;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: 100% 100%;
+    pointer-events: none;
+  }
+
+  .mobile-logo-art::before {
+    background-image: url("../img/logo-mobile-sharp.png");
+    animation: hikariMobileLogoSharp 2.8s cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  .mobile-logo-art::after {
+    background-image: url("../img/logo-mobile-soft.png");
+    animation: hikariMobileLogoSoft 2.8s cubic-bezier(.16, 1, .3, 1) both;
+  }
+
+  body:has(#site-loading:not(.is-finished)) .mobile-logo-art,
+  body:has(#site-loading:not(.is-finished)) .mobile-logo-art::before,
+  body:has(#site-loading:not(.is-finished)) .mobile-logo-art::after {
+    animation-play-state: paused;
+  }
+
+  @keyframes hikariMobileLogoReveal {
+    0%   { opacity: 0; transform: scale(1.5); }
+    30%  { opacity: 0.8; }
+    100% { opacity: 1; transform: scale(1); }
+  }
+
+  @keyframes hikariMobileLogoSharp {
+    0%   { opacity: 0; }
+    25%  { opacity: 0.35; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes hikariMobileLogoSoft {
+    0%   { opacity: 1; }
+    25%  { opacity: 0.65; }
+    100% { opacity: 0; }
+  }
+}
+
+/* 動きを抑える設定では最終状態のロゴだけ表示 */
+@media (max-width: 700px) and (prefers-reduced-motion: reduce) {
+  .main-logo .mobile-logo-art {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .mobile-logo-art::before {
+    animation: none;
+    opacity: 1;
+  }
+  .mobile-logo-art::after {
+    animation: none;
+    opacity: 0;
+  }
+}
