@@ -1143,7 +1143,7 @@ body:has(#site-loading:not(.is-finished)) .opening-copy {
 
   .opening-copy {
     right: 18px;
-    bottom: 30px;
+    bottom: 55px;
 
     height: 210px;
 
