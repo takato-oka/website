@@ -1,0 +1,25 @@
+/* Safari：ページの上下のUIにも「光」の色が馴染むようにする。
+   背景のグラデーションと画面の高さは変更しない。 */
+@media (max-width: 700px), (hover: none) and (pointer: coarse) {
+  html {
+    --hikari-browser-color: #070a10;
+    background-color: var(--hikari-browser-color);
+    color-scheme: dark;
+  }
+
+  /* 背景画像のグラデーションはそのまま残し、単色の下地だけ設定する */
+  body,
+  body.concept-page,
+  body:has(.profile) {
+    background-color: var(--hikari-browser-color);
+  }
+
+  /* ギャラリー、写真閲覧中もそれぞれの既存背景色に合わせる */
+  html:has(#gallery.is-visible) {
+    --hikari-browser-color: #171919;
+  }
+
+  html:has(#hikari-viewer:not([hidden])) {
+    --hikari-browser-color: #060b12;
+  }
+}
